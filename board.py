@@ -97,7 +97,7 @@ class Board():
 
     def Update(self):
         if self.__winner != None:
-            if pygame.mouse.get_pressed()[0]:
+            if pygame.mouse.get_just_pressed()[0]:
                 self.__ResetGame()
             return
 
