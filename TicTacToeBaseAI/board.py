@@ -5,12 +5,7 @@ import math
 import copy
 import computer
 import player
-from enum import Enum
-
-class TileState(Enum):
-    Empty = 1
-    Player = 2
-    Computer = 3
+from tilestate import TileState
 
 class Board():
     def __init__(self, window, bar_width, player_image_path, computer_image_path):
@@ -25,6 +20,7 @@ class Board():
         self.__computer_image = pygame.transform.scale(computer_image, (self.__tile_size, self.__tile_size))
         self.__font = pygame.freetype.SysFont("Arial", 60)
         self.__is_player_turn = bool(random.randint(0, 1))
+        self.__UpdateCaption()
         self.__board = []
         self.__filled_squares = 0
         self.__winner = None
@@ -40,10 +36,13 @@ class Board():
                 self.__board[row][col] = TileState.Empty
         self.__filled_squares = 0
         self.__is_player_turn = bool(random.randint(0, 1))
+        self.__UpdateCaption()
         self.__winner = None
 
     def __IsGameOver(self, lastMove):
-        checkState = TileState(3 - int(self.__is_player_turn))
+        if self.__board[lastMove[0]][lastMove[1]] == TileState.Empty:
+            return
+        checkState = self.GetCurrentPlayer()
         # Check row
         for col in range(self.__tile_amount):
             if self.__board[lastMove[0]][col] != checkState:
@@ -78,6 +77,12 @@ class Board():
         if self.__filled_squares == self.__tile_amount**2 and self.__winner == None:
             self.__winner = TileState.Empty
 
+    def __UpdateCaption(self):
+        if self.__is_player_turn:
+            pygame.display.set_caption("TicTacToeBaseAI - Your Turn!")
+        else:
+            pygame.display.set_caption("TicTacToeBaseAI - Computer thinking...")
+
     def GetEmptySquares(self):
         squares = []
         for row in range(self.__tile_amount):
@@ -94,6 +99,16 @@ class Board():
 
     def IsSquareEmpty(self, pos):
         return self.__board[pos[0]][pos[1]] == TileState.Empty
+
+    def GetWinner(self):
+        return self.__winner
+
+    def GetCurrentPlayer(self):
+        return TileState(3 - int(self.__is_player_turn))
+
+    def SetSquare(self, move, state):
+        self.__board[move[0]][move[1]] = state
+        self.__IsGameOver(move)
 
     def Update(self):
         if self.__winner != None:
@@ -114,6 +129,7 @@ class Board():
         self.__filled_squares += 1
         self.__IsGameOver(move)
         self.__is_player_turn = not self.__is_player_turn
+        self.__UpdateCaption()
 
     def Draw(self):
         # Background stripes

@@ -18,7 +18,7 @@ pygame.init()
 # Create window of desired size
 window = pygame.display.set_mode((WINDOW_SIZE, WINDOW_SIZE))
 # Set name of window
-pygame.display.set_caption("Three In A Row")
+pygame.display.set_caption("TicTacToe")
 # Set icon if wished, commented because of code order swapping around
 #pygame.display.set_icon(player_image)
 # Get clock for FPS handling
