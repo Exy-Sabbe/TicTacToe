@@ -5,8 +5,8 @@ from tilestate import TileState
 def FindWinningMoves(boardState, state):
     # Check in all 8 possible locations for a tic tac toe if
     # 2 tiles are state and the last one is
-    # TileState.Empty. If found, add them to winningMoves.
-    # In the end, return all winning moves for state
+    # TileState.Empty. If found, add the move to winningMoves.
+    # In the end, return all winning moves
     winningMoves = []
     # Row 1
     if boardState[0][0] == state and boardState[0][1] == state and boardState[0][2] == TileState.Empty:
@@ -92,6 +92,7 @@ def OrderOfMoves(boardState):
         return (1, 1)
     
     # Take opposite corner if possible
+    # Aka if the player has a corner and the opposite one is empty, take that one
     if boardState[0][0] == TileState.Player and boardState[2][2] == TileState.Empty:
         return (2, 2)
     if boardState[2][2] == TileState.Player and boardState[0][0] == TileState.Empty:
