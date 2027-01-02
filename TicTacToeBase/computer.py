@@ -2,23 +2,18 @@ import random
 import copy
 from tilestate import TileState
 
-def CanComputerWin(boardState):
+def FindWinningMoves(boardState, state):
     # Check in all 8 possible locations for a tic tac toe if
-    # 2 tiles are TileState.Computer and the last one is
-    # TileState.Empty. If found, return the empty spot.
-    # If not found, return None
-    return None
-
-def CanPlayerWin(boardState):
-    # Check in all 8 possible locations for a tic tac toe if
-    # 2 tiles are TileState.Player and the last one is
-    # TileState.Empty. If found, return the empty spot.
-    # If not found, return None
-    return None
+    # 2 tiles are state and the last one is
+    # TileState.Empty. If found, add them to winningMoves.
+    # In the end, return all winning moves for state
+    winningMoves = []
+    return winningMoves
 
 def CanMakeDouble(boardState):
     # Try to put a computer move in every single empty spot, 
-    # If the computer now has 2 ways to win, return that move
+    # If the computer now has 2 (or more) ways to win, return that move
+    # Use the FindWinningMoves(...) function to check how many ways the computer can win
     # If such a square cannot be found, return None
     return None
 
@@ -50,13 +45,13 @@ def GetRandomEmpty(boardState):
 def DecideMove(board):
     copiedBoard = copy.deepcopy(board.GetBoardState())
 
-    move = CanComputerWin(copiedBoard)
-    if move != None:
-        return move
+    winningComputerMoves = FindWinningMoves(copiedBoard, TileState.Computer)
+    if len(winningComputerMoves) >= 1:
+        return winningComputerMoves[random.randint(0, len(winningComputerMoves) - 1)]
 
-    move = CanPlayerWin(copiedBoard)
-    if move != None:
-        return move
+    winningPlayerMoves = FindWinningMoves(copiedBoard, TileState.Player)
+    if len(winningPlayerMoves) >= 1:
+        return winningPlayerMoves[random.randint(0, len(winningPlayerMoves) - 1)]
 
     move = CanMakeDouble(copiedBoard)
     if move != None:
